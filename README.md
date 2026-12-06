@@ -207,30 +207,135 @@ Regularization CV: {'Ridge': {'best_alpha': 0.01, 'cv_r2': 0.9941145214761355}, 
 
 Top-15 revenue-at-risk total: **INR 8,716.53**; actual churners in the list: **12 of 15**.
 
-
-
 ## Part D — Support Copilot
 
-### Ticket classification
-- Few-shot classification accuracy: 97.26%
-- Valid classifications: 146
-- Tickets requiring manual review: 4
+### 1. Ticket Classification
 
-### Ticket extraction
-- Valid extractions: 146
-- Manual review: 4
+Three classification approaches were evaluated:
 
-### Policy RAG
-- Evaluation questions: 16
-- Main document chunks: 13
-- Small-chunk comparison: 25 chunks
+| Approach | Valid Outputs | Correct Predictions | Accuracy |
+|---|---:|---:|---:|
+| Weak classifier | 0 | 0 | Not measurable |
+| Zero-shot | 146 | 123 | 84.25% |
+| Few-shot | 146 | 142 | 97.26% |
 
-### Retention briefs
-- Valid retention briefs: 15
-- High risk: 14
-- Medium risk: 1
+The weak classifier failed to produce valid outputs. Zero-shot classification achieved 84.25% accuracy, while few-shot examples improved accuracy to 97.26%.
 
-The project uses a mock LLM client for reproducible offline testing.
+Four few-shot predictions were incorrect:
+
+| Ticket ID | Actual Category |
+|---|---|
+| T0041 | plan_change |
+| T0094 | cancellation |
+| T0110 | signal |
+| T0136 | signal |
+
+This demonstrates that few-shot examples improve classification, but ambiguous tickets can still require human review.
+
+### 2. LLM Client Demonstrations
+
+The client demonstrations tested:
+
+- Missing authentication returned HTTP 401.
+- An incorrect endpoint returned HTTP 404.
+- Token-limit handling returned `finish_reason=length`.
+- Without conversation history, the client did not know the user's name.
+- With conversation history, it correctly recalled the name Asha.
+- Rate-limit recovery was demonstrated successfully, with three recovered rate limits in the client demonstration.
+
+The generated summary recorded 254 total POST calls.
+
+### 3. Structured Extraction and Pydantic Validation
+
+Ticket extraction used structured output validation.
+
+The first extraction attempt produced:
+
+| First-Attempt Failure | Count |
+|---|---:|
+| Invalid JSON | 16 |
+| Schema validation error | 16 |
+
+The extraction recovery results were:
+
+| Extraction Status | Count |
+|---|---:|
+| Valid on first attempt | 118 |
+| Valid after retry | 28 |
+| Manual review required | 4 |
+| Total tickets | 150 |
+
+Additional extraction findings:
+
+- 31 records indicated a refund request.
+- 75 records had a null subscriber ID.
+- 146 extractions were valid after recovery.
+- 4 records remained for manual review.
+
+Pydantic validation demonstrations included an urgency value exceeding its permitted upper limit and an invalid category value. These demonstrate how schema validation catches invalid structured responses.
+
+### 4. Policy RAG Evaluation
+
+The policy retrieval system used five policy documents and generated 13 chunks using a 400-character chunk size and 60-character overlap.
+
+The evaluation contained 16 questions.
+
+**Main Chunking Results**
+
+| Metric | Result |
+|---|---:|
+| Evaluation questions | 16 |
+| Top-1 expected-file hits | 12 |
+| Top-3 expected-file hits | 12 |
+| Grounded expected facts | 12 |
+| Unanswerable fallbacks | 4 |
+| Unique ungrounded answers | 1 |
+| Keyword baseline top-1 correct | 9 |
+
+The keyword baseline retrieved the correct top-1 result for 9 of 16 questions (56.25%).
+
+**Similarity Observations**
+
+| Question Type | Minimum Similarity | Maximum Similarity |
+|---|---:|---:|
+| Answerable | 0.3340 | 0.6366 |
+| Unanswerable | -0.0466 | 0.3037 |
+
+The observed similarity ranges show separation between answerable and unanswerable questions in this evaluation set. A retrieval rejection threshold should be selected using validation evidence rather than assumed to generalise to all future questions.
+
+**Small-Chunk Comparison**
+
+A second experiment used 25 smaller chunks.
+
+| Metric | Result |
+|---|---:|
+| Chunk count | 25 |
+| Top-3 expected-file hits | 12 |
+| Top-3 fact hits | 11 |
+| Grounded fact hits | 8 |
+
+Although smaller chunks increased the number of chunks from 13 to 25, they did not improve the expected-file top-3 hit count. The grounded-fact results also show that retrieving a relevant document does not automatically guarantee a fully grounded answer.
+
+### 5. Retention Briefs
+
+The copilot generated 15 valid retention briefs.
+
+| Risk Band | Count |
+|---|---:|
+| High | 14 |
+| Medium | 1 |
+| Total | 15 |
+
+Recommended actions:
+
+| Retention Action | Count |
+|---|---:|
+| Free add-on pack for 2 months | 6 |
+| Auto-renew setup call and 7-day grace extension | 4 |
+| 15% loyalty discount on the next three recharges | 4 |
+| No offer; continue monitoring | 1 |
+
+The project uses a deterministic mock LLM client for reproducible offline testing. These results demonstrate the workflow and validation logic, not the real-world performance of a production language model.
 
 ## Limitations and Next Steps
 
