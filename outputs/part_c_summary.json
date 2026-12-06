@@ -1,0 +1,153 @@
+{
+  "chosen_k": 4,
+  "kmeans_sweep": [
+    {
+      "k": 2,
+      "inertia": 3728.2189403295956,
+      "silhouette": 0.4199240208026058
+    },
+    {
+      "k": 3,
+      "inertia": 2812.958402870879,
+      "silhouette": 0.3463761200943379
+    },
+    {
+      "k": 4,
+      "inertia": 2193.933175025369,
+      "silhouette": 0.3400109580284944
+    },
+    {
+      "k": 5,
+      "inertia": 1781.092127878505,
+      "silhouette": 0.3433652794755344
+    },
+    {
+      "k": 6,
+      "inertia": 1502.47581915929,
+      "silhouette": 0.34402889184125757
+    },
+    {
+      "k": 7,
+      "inertia": 1292.830430970911,
+      "silhouette": 0.3638109368290012
+    },
+    {
+      "k": 8,
+      "inertia": 1191.416877948094,
+      "silhouette": 0.3355320518462635
+    }
+  ],
+  "profiles": [
+    {
+      "segment_id": 0,
+      "size": 593,
+      "mean_tenure": 23.58347386172007,
+      "mean_hours": 7.077065767284991,
+      "mean_monthly_recharge": 301.3254637436762,
+      "churn_rate": 0.224283305227656,
+      "segment_name": "Budget Subscribers",
+      "recommended_action": "Offer affordable plan options"
+    },
+    {
+      "segment_id": 1,
+      "size": 543,
+      "mean_tenure": 34.16206261510129,
+      "mean_hours": 22.238858195211787,
+      "mean_monthly_recharge": 559.7274401473296,
+      "churn_rate": 0.13443830570902393,
+      "segment_name": "Established Viewers",
+      "recommended_action": "Reward loyalty and encourage renewal"
+    },
+    {
+      "segment_id": 2,
+      "size": 480,
+      "mean_tenure": 34.202083333333334,
+      "mean_hours": 33.638958333333335,
+      "mean_monthly_recharge": 942.3229166666666,
+      "churn_rate": 0.10625,
+      "segment_name": "Premium",
+      "recommended_action": "Protect with priority service and relevant premium add-ons"
+    },
+    {
+      "segment_id": 3,
+      "size": 784,
+      "mean_tenure": 6.316326530612245,
+      "mean_hours": 14.85076530612245,
+      "mean_monthly_recharge": 513.5076530612245,
+      "churn_rate": 0.3278061224489796,
+      "segment_name": "At-Risk",
+      "recommended_action": "Proactive outreach and tailored retention offer"
+    }
+  ],
+  "new_subscriber_distances": [
+    1.7082664758029575,
+    2.0936650109779604,
+    3.1170353547743077,
+    0.1529471858536735
+  ],
+  "new_subscriber_segment": "At-Risk",
+  "correlation": {
+    "hours_watched_per_week": {
+      "hours_watched_per_week": 1.0,
+      "hd_hours_per_week": 0.9788028063238217,
+      "sports_hours_per_week": 0.9469007133701174,
+      "channels_watched": 0.9378396051698829
+    },
+    "hd_hours_per_week": {
+      "hours_watched_per_week": 0.9788028063238217,
+      "hd_hours_per_week": 1.0,
+      "sports_hours_per_week": 0.9266893059580039,
+      "channels_watched": 0.9208447778701108
+    },
+    "sports_hours_per_week": {
+      "hours_watched_per_week": 0.9469007133701174,
+      "hd_hours_per_week": 0.9266893059580039,
+      "sports_hours_per_week": 1.0,
+      "channels_watched": 0.8913728774497703
+    },
+    "channels_watched": {
+      "hours_watched_per_week": 0.9378396051698829,
+      "hd_hours_per_week": 0.9208447778701108,
+      "sports_hours_per_week": 0.8913728774497703,
+      "channels_watched": 1.0
+    }
+  },
+  "regression": {
+    "LinearRegression": {
+      "test_r2": 0.9929951843387629,
+      "mae": 20.156735059801697,
+      "rmse": 24.70148053803649
+    },
+    "Ridge": {
+      "test_r2": 0.9929954387100552,
+      "mae": 20.156357101031823,
+      "rmse": 24.701032031974737
+    },
+    "Lasso": {
+      "test_r2": 0.9930250563326836,
+      "mae": 20.113493930121134,
+      "rmse": 24.648754608626472
+    }
+  },
+  "regularization_cv": {
+    "Ridge": {
+      "best_alpha": 0.01,
+      "cv_r2": 0.9941145214761355
+    },
+    "Lasso": {
+      "best_alpha": 0.1,
+      "cv_r2": 0.9941211630059918
+    }
+  },
+  "lasso_zero": [
+    "tenure_months",
+    "hours_watched_per_week",
+    "channels_watched"
+  ],
+  "stability": {
+    "LinearRegression": 1.9451437152262778,
+    "Ridge": 0.8955216720012226
+  },
+  "priority_risk_sum": 8716.530696338834,
+  "priority_churners": 12
+}

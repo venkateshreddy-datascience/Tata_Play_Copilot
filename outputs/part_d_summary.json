@@ -1,0 +1,86 @@
+{
+  "client_demos": {
+    "missing_auth": 401,
+    "wrong_url": 404,
+    "finish_reason": "length",
+    "no_memory": "I do not know your name.",
+    "with_history": "Your name is Asha.",
+    "recovered_rate_limits": 3,
+    "total_post_calls": 254
+  },
+  "classifier": {
+    "weak": {
+      "valid": 0,
+      "correct": 0,
+      "recovered_rate_limits": 18
+    },
+    "zero": {
+      "valid": 146,
+      "correct": 123,
+      "recovered_rate_limits": 18
+    },
+    "few": {
+      "valid": 146,
+      "correct": 142,
+      "recovered_rate_limits": 18
+    }
+  },
+  "extraction": {
+    "status": {
+      "valid": 146,
+      "manual_review": 4
+    },
+    "first_failure_kinds": {
+      "invalid_json": 16,
+      "schema_error": 16
+    },
+    "first_attempt_valid": 118,
+    "valid_after_retry": 28,
+    "manual_review": 4,
+    "recovered_rate_limits": 23,
+    "valid_records": 146,
+    "wants_refund_true": 31,
+    "null_subscriber_id": 75
+  },
+  "few_shot_mistakes": [
+    {
+      "ticket_id": "T0041",
+      "text": "Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.",
+      "true_category": "plan_change"
+    },
+    {
+      "ticket_id": "T0094",
+      "text": "I want to cancel my subscription because the picture keeps freezing.",
+      "true_category": "cancellation"
+    },
+    {
+      "ticket_id": "T0110",
+      "text": "Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night.",
+      "true_category": "signal"
+    },
+    {
+      "ticket_id": "T0136",
+      "text": "Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help.",
+      "true_category": "signal"
+    }
+  ],
+  "rag": {
+    "chunk_count_400_60": 13,
+    "top3_file_hits": 12,
+    "top1_file_hits": 12,
+    "answerable_top1_similarity_min": 0.333993136882782,
+    "answerable_top1_similarity_max": 0.6365548372268677,
+    "unanswerable_top1_similarity_min": -0.046615004539489746,
+    "unanswerable_top1_similarity_max": 0.3037024736404419,
+    "grounded_expected_facts": 12,
+    "unanswerable_fallbacks": 4,
+    "ungrounded_unique_answers": 1,
+    "keyword_baseline_top1_correct": 9
+  },
+  "rag_small_chunks": {
+    "chunk_count": 25,
+    "top3_expected_file_hits": 12,
+    "top3_fact_hits": 11,
+    "grounded_fact_hits": 8
+  }
+}
